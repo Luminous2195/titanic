@@ -1,17 +1,15 @@
-# Dự án Phân tích và Dự đoán Sống sót trên tàu Titanic
+# Phân tích dữ liệu hành khách Titanic
 
-Dự án này là bài tập cho [Tên môn học/Challenge] nhằm phân tích bộ dữ liệu Titanic từ Kaggle để xây dựng mô hình dự đoán khả năng sống sót của hành khách.
+Bài tập nhóm của Nguyễn Trần Phi Anh, Võ Minh Tiến và Nguyễn Trương Cao Sơn trên bộ [Titanic của Kaggle](https://www.kaggle.com/competitions/titanic/data). Bản fork này lưu phần chuẩn bị dữ liệu và phân tích khám phá. [Kho chính của nhóm](https://github.com/tp1454/titanic) có thêm quy trình huấn luyện Random Forest.
 
-## Thành viên Nhóm
+## Notebook tiền xử lý
 
-* Nguyễn Trần Phi Anh - 3124580004
-* Võ Minh Tiến - 3123580053
-* Nguyễn Trương Cao Sơn - 3123580040
+[Notebook của Võ Minh Tiến](titanic_preprocessing_data.ipynb) kiểm tra giá trị thiếu, điền tuổi bằng trung vị, điền cảng lên tàu bằng giá trị phổ biến nhất và so sánh tỷ lệ sống sót theo giới tính và hạng vé. Các bước cuối mã hóa biến phân loại, chuẩn hóa tuổi và giá vé, rồi xuất `processed/titanic_clean.csv`.
 
-## Mô tả Dự án
+Mở notebook từ thư mục gốc với Jupyter, pandas, NumPy, Matplotlib, seaborn và scikit-learn. Notebook giả định biến `df` đã có trong phiên làm việc. Sau ô import đầu tiên, chạy đoạn sau trước khi tiếp tục:
 
-Mục tiêu của dự án là áp dụng quy trình khai phá dữ liệu để làm sạch, phân tích, và xây dựng mô hình học máy có khả năng dự đoán chính xác một hành khách sống sót hay không (biến `Survived`) dựa trên các đặc trưng như hạng vé (`Pclass`), giới tính (`Sex`), tuổi (`Age`), v.v.
+```python
+df = pd.read_csv("data/train.csv")
+```
 
-**Nguồn dữ liệu:** [Titanic - Machine Learning from Disaster (Kaggle)](https://www.kaggle.com/competitions/titanic/data)
-
-## Cấu trúc Thư mục
+Các phép chuẩn hóa trong notebook phục vụ khảo sát toàn bộ bảng. Khi đánh giá mô hình dự đoán, cần chia tập trước và ước lượng tham số chuẩn hóa trên tập huấn luyện.
